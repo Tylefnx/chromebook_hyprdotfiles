@@ -1,0 +1,116 @@
+* {
+  font-family: "Hermit", "Symbols Nerd Font Mono", "Noto Color Emoji", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: #e5e5e5;
+}
+
+#waybar {
+  background-color: rgba(13, 13, 26, 0.03);
+  border: none;
+  padding: 0 6px;
+}
+
+#workspaces,
+#window,
+#clock,
+#battery,
+#wireplumber,
+#custom-network,
+#custom-lock,
+#custom-power,
+#backlight {
+  background-color: rgba(13, 13, 26, 0.12);
+  border: 1px solid rgba(180, 190, 254, 0.05);
+  margin: 6px 2px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#workspaces:hover,
+#window:hover,
+#clock:hover,
+#battery:hover,
+#wireplumber:hover,
+#custom-network:hover,
+#custom-lock:hover,
+#custom-power:hover,
+#backlight:hover {
+  background-color: rgba(180, 190, 254, 0.12);
+  border-color: rgba(180, 190, 254, 0.25);
+}
+
+#custom-power {
+  color: #f38ba8;
+}
+
+#custom-power:hover {
+  background-color: rgba(243, 139, 168, 0.18);
+  border-color: rgba(243, 139, 168, 0.3);
+}
+
+#custom-lock:hover {
+  background-color: rgba(180, 190, 254, 0.18);
+  border-color: rgba(180, 190, 254, 0.3);
+}
+
+#workspaces button {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  padding: 2px 7px;
+  margin: 0 1px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#workspaces button:hover {
+  color: #e5e5e5;
+  background-color: rgba(180, 190, 254, 0.1);
+}
+
+#workspaces button.active {
+  background-color: rgba(180, 190, 254, 0.35);
+  color: #ffffff;
+  border-radius: 8px;
+}
+
+#window {
+  font-style: italic;
+  font-weight: 400;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #cdd6f4;
+}
+
+#battery.warning {
+  color: #f9e2af;
+}
+
+#battery.critical {
+  color: #f38ba8;
+  animation: blink 1s ease-in-out infinite alternate;
+}
+
+#wireplumber.muted {
+  color: #f38ba8;
+}
+
+tooltip {
+  background-color: rgba(13, 13, 26, 0.92);
+  border: 1px solid rgba(180, 190, 254, 0.2);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+tooltip label {
+  color: #e5e5e5;
+}
+
+@keyframes blink {
+  to {
+    color: #e5e5e5;
+  }
+}

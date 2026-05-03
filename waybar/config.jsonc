@@ -1,0 +1,93 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 50,
+  "spacing": 4,
+  "modules-left": ["hyprland/workspaces", "custom/drawmode"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["wireplumber", "backlight", "custom/network", "battery", "clock", "custom/lock", "custom/power"],
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": true,
+    "format": "{icon}",
+    "persistent-workspaces": {
+      "*": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    "format-icons": {
+      "1": "①",
+      "2": "②",
+      "3": "③",
+      "4": "④",
+      "5": "⑤",
+      "6": "⑥",
+      "7": "⑦",
+      "8": "⑧",
+      "9": "⑨",
+      "default": "-"
+    }
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 40,
+    "separate-outputs": true
+  },
+  "wireplumber": {
+    "format": " {volume}%",
+    "format-muted": "",
+    "tooltip": true,
+    "on-click": "pavucontrol",
+    "scroll-step": 5
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{percent}%",
+    "format-icons": ["🌕", "🌔", "🌓", "🌒", "🌑"]
+  },
+  "custom/network": {
+    "format": "{}",
+    "interval": 5,
+    "exec": "exec /home/tylefnx/.config/waybar/scripts/network.sh",
+    "on-click": "alacritty -e iwctl"
+  },
+
+  "custom/drawmode": {
+    "format": "✏️",
+    "on-click": "~/.config/hypr/scripts/touch-toggle.sh",
+    "tooltip-format": "Çizim Modunu Aç/Kapat"
+  },
+
+  "battery": {
+    "format": "{capacity}%",
+    "format-charging": "⚡ {capacity}%",
+    "format-plugged": "🔌 {capacity}%",
+    "format-icons": {
+      "": "🔋",
+      "charging": "⚡",
+      "full": "✅",
+      "good": "🔋",
+      "warning": "⚠️",
+      "critical": "❗"
+    },
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "interval": 30
+  },
+  "clock": {
+    "interval": 1,
+    "timezone": "Europe/Istanbul",
+    "format": " {:L%H:%M}",
+    "format-alt": " {:L%Y-%m-%d %a}"
+  },
+  "custom/lock": {
+    "format": "🔒",
+    "tooltip": "Lock screen",
+    "on-click": "hyprlock"
+  },
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": "Exit options",
+    "on-click": "pkill waybar"
+  }
+}
